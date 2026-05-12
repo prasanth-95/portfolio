@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAP Automation Portfolio — Prasanth Manokaran Chitra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:     #0c0f14;
+  --bg2:    #111520;
+  --card:   #161c28;
+  --card2:  #1a2133;
+  --accent: #4f9eff;
+  --green:  #34d399;
+  --amber:  #fbbf24;
+  --red:    #f87171;
+  --purple: #a78bfa;
+  --text:   #e2e8f0;
+  --muted:  #64748b;
+  --sub:    #94a3b8;
+  --border: rgba(255,255,255,0.07);
+  --border2:rgba(79,158,255,0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; line-height: 1.65; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 3rem;
+  background: rgba(12,15,20,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo { font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 700; color: var(--accent); letter-spacing: .04em; }
+.nav-links { display: flex; gap: 2.2rem; list-style: none; }
+.nav-links a { font-size: .82rem; color: var(--muted); text-decoration: none; transition: color .25s; font-weight: 500; }
+.nav-links a:hover, .nav-links a.active { color: var(--text); }
+.nav-pill { font-size: .75rem; font-weight: 600; padding: .45rem 1.1rem; background: var(--accent); color: #fff; text-decoration: none; border-radius: 4px; transition: opacity .25s; }
+.nav-pill:hover { opacity: .85; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 8rem 3rem 5rem;
+  max-width: 1100px; margin: 0 auto;
+}
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 500;
+  color: var(--accent); letter-spacing: .12em; text-transform: uppercase;
+  margin-bottom: 1.5rem; opacity: 0; animation: up .6s .1s ease both;
+}
+.hero-title {
+  font-size: clamp(2.4rem, 5.5vw, 4.8rem); font-weight: 700; line-height: 1.08;
+  margin-bottom: 1.5rem; letter-spacing: -.02em;
+  opacity: 0; animation: up .6s .2s ease both;
+}
+.hero-title .hl { color: var(--accent); }
+.hero-sub {
+  font-size: 1.05rem; color: var(--sub); max-width: 560px; line-height: 1.75;
+  margin-bottom: 2.8rem; font-weight: 400;
+  opacity: 0; animation: up .6s .3s ease both;
+}
+.hero-sub strong { color: var(--text); font-weight: 600; }
+.hero-btns { display: flex; gap: .9rem; flex-wrap: wrap; opacity: 0; animation: up .6s .4s ease both; margin-bottom: 4rem; }
+.btn-blue { font-size: .82rem; font-weight: 600; padding: .7rem 1.6rem; background: var(--accent); color: #fff; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; transition: opacity .25s, transform .25s; }
+.btn-blue:hover { opacity: .88; transform: translateY(-1px); }
+.btn-outline { font-size: .82rem; font-weight: 500; padding: .7rem 1.6rem; background: transparent; color: var(--sub); border: 1px solid var(--border2); border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; transition: color .25s, border-color .25s; }
+.btn-outline:hover { color: var(--text); border-color: var(--accent); }
+.hero-stats { display: grid; grid-template-columns: repeat(4,1fr); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; max-width: 620px; opacity: 0; animation: up .6s .5s ease both; }
+.hstat { padding: 1.4rem 1.2rem; border-right: 1px solid var(--border); }
+.hstat:last-child { border-right: none; }
+.hstat-val { font-family: 'JetBrains Mono', monospace; font-size: 1.6rem; font-weight: 700; color: var(--accent); display: block; line-height: 1; }
+.hstat-label { font-size: .7rem; color: var(--muted); margin-top: .35rem; display: block; font-weight: 500; }
+
+/* ── SHARED SECTION ── */
+.section-wrap { max-width: 1100px; margin: 0 auto; padding: 5.5rem 3rem; }
+.s-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: .68rem; color: var(--accent); letter-spacing: .15em; text-transform: uppercase; margin-bottom: .65rem; font-weight: 500; }
+.s-title { font-size: clamp(1.6rem, 3vw, 2.5rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; margin-bottom: 3rem; color: var(--text); }
+.s-title span { color: var(--accent); }
+section:nth-child(even) { background: var(--bg2); }
+
+/* ── OVERVIEW ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 2rem; transition: border-color .3s; }
+.card:hover { border-color: var(--border2); }
+.card-badge { display: inline-flex; align-items: center; gap: .5rem; font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; padding: .25rem .65rem; border-radius: 3px; margin-bottom: 1.1rem; }
+.card-badge.prob { background: rgba(251,191,36,.1); color: var(--amber); }
+.card-badge.sol { background: rgba(52,211,153,.1); color: var(--green); }
+.card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: .75rem; }
+.card p { font-size: .88rem; color: var(--sub); line-height: 1.75; margin-bottom: 1.2rem; }
+.blist { list-style: none; display: flex; flex-direction: column; gap: .45rem; }
+.blist li { font-size: .83rem; color: var(--sub); display: flex; align-items: baseline; gap: .5rem; }
+.blist li::before { content: '·'; color: var(--accent); font-size: 1.2rem; line-height: 1; flex-shrink: 0; }
+
+/* ── UIPATH FLOW ── */
+#uipath { background: var(--bg); }
+.flow-wrap { display: grid; grid-template-columns: 300px 1fr; gap: 4rem; align-items: start; }
+.flow-diagram { position: sticky; top: 90px; }
+.flow-svg { width: 100%; }
+.flow-steps { display: flex; flex-direction: column; gap: 0; }
+.fstep { display: flex; gap: 1.2rem; padding: 1.4rem 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+.fstep:last-child { border-bottom: none; }
+.fstep-num { font-family: 'JetBrains Mono', monospace; font-size: .7rem; font-weight: 700; color: var(--accent); background: rgba(79,158,255,.1); border: 1px solid rgba(79,158,255,.2); border-radius: 4px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.fstep-title { font-size: .92rem; font-weight: 600; color: var(--text); margin-bottom: .35rem; }
+.fstep-desc { font-size: .83rem; color: var(--sub); line-height: 1.7; }
+
+/* ── TCODES ── */
+#tcodes { background: var(--bg2); }
+.tcode-table { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.tcode-head, .tcode-row { display: grid; grid-template-columns: 200px 1fr 1fr; }
+.tcode-head { background: rgba(79,158,255,.06); border-bottom: 1px solid var(--border); }
+.tcode-head div { font-family: 'JetBrains Mono', monospace; font-size: .62rem; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; padding: .8rem 1.2rem; font-weight: 500; }
+.tcode-row { border-bottom: 1px solid var(--border); transition: background .2s; }
+.tcode-row:last-child { border-bottom: none; }
+.tcode-row:hover { background: var(--card); }
+.tcode-row div { padding: 1rem 1.2rem; font-size: .84rem; color: var(--sub); display: flex; align-items: center; }
+.tcode-code { font-family: 'JetBrains Mono', monospace; font-size: .82rem !important; color: var(--accent) !important; font-weight: 500; display: flex; flex-direction: column; gap: .2rem; }
+.tcode-sub { font-size: .65rem !important; color: var(--muted) !important; font-weight: 400; font-family: 'Inter', sans-serif !important; }
+.chips-row { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.chip { font-family: 'JetBrains Mono', monospace; font-size: .65rem; padding: .22rem .6rem; border: 1px solid var(--border2); color: var(--accent); border-radius: 3px; background: rgba(79,158,255,.05); }
+
+/* ── EXCEL ── */
+#excel { background: var(--bg); }
+.excel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.excel-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.excel-head { padding: .85rem 1.2rem; border-bottom: 1px solid var(--border); background: rgba(79,158,255,.04); display: flex; align-items: center; gap: .7rem; }
+.excel-head-icon { width: 26px; height: 26px; background: rgba(79,158,255,.1); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: .85rem; }
+.excel-head-title { font-size: .83rem; font-weight: 600; color: var(--text); }
+.excel-body { padding: 1.2rem; }
+.eitem { display: flex; gap: .9rem; padding: .85rem 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+.eitem:last-child { border-bottom: none; }
+.edot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: .45rem; flex-shrink: 0; }
+.eitem-title { font-size: .8rem; font-weight: 600; color: var(--accent); margin-bottom: .2rem; }
+.eitem-desc { font-size: .8rem; color: var(--sub); line-height: 1.65; }
+.cblock { font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--accent); background: rgba(79,158,255,.06); border: 1px solid rgba(79,158,255,.12); border-radius: 4px; padding: .6rem .9rem; margin-bottom: .4rem; }
+.cblock.g { color: var(--green); background: rgba(52,211,153,.06); border-color: rgba(52,211,153,.15); }
+.clabel { font-size: .68rem; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; margin: 1rem 0 .4rem; }
+.clabel.g { color: var(--green); }
+
+/* ── OUTLOOK ── */
+#outlook { background: var(--bg2); }
+.outlook-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; margin-bottom: 3rem; }
+.o-lead { font-size: .9rem; color: var(--sub); line-height: 1.8; }
+.o-lead strong { color: var(--text); font-weight: 600; }
+.o-badges { display: flex; gap: .45rem; flex-wrap: wrap; margin-top: 1rem; }
+.o-chip { font-size: .68rem; font-weight: 500; padding: .22rem .65rem; border: 1px solid var(--border); border-radius: 3px; color: var(--sub); background: var(--card); }
+.o-stats { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.6rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.ostat-val { font-family: 'JetBrains Mono', monospace; font-size: 1.6rem; font-weight: 700; color: var(--accent); display: block; line-height: 1; }
+.ostat-val.g { color: var(--green); }
+.ostat-val.p { color: var(--purple); }
+.ostat-val.b { color: #60a5fa; }
+.ostat-label { font-size: .68rem; color: var(--muted); margin-top: .3rem; display: block; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
+
+/* 4 step cards */
+.o-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 2.5rem; }
+.o-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.6rem; transition: border-color .3s, transform .3s; }
+.o-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+.o-card-num { font-family: 'JetBrains Mono', monospace; font-size: .68rem; font-weight: 700; color: var(--accent); background: rgba(79,158,255,.1); border-radius: 3px; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+.o-card:nth-child(2) .o-card-num { color: var(--green); background: rgba(52,211,153,.1); }
+.o-card:nth-child(3) .o-card-num { color: var(--purple); background: rgba(167,139,250,.1); }
+.o-card:nth-child(4) .o-card-num { color: var(--amber); background: rgba(251,191,36,.1); }
+.o-card-icon { font-size: 1.3rem; margin-bottom: .85rem; display: block; }
+.o-card-title { font-size: .88rem; font-weight: 600; color: var(--text); margin-bottom: .6rem; line-height: 1.3; }
+.o-card-desc { font-size: .8rem; color: var(--sub); line-height: 1.7; margin-bottom: .9rem; }
+.o-list { list-style: none; display: flex; flex-direction: column; gap: .3rem; }
+.o-list li { font-size: .73rem; color: var(--muted); display: flex; gap: .4rem; align-items: baseline; }
+.o-list li::before { content: '·'; color: var(--accent); font-size: 1rem; line-height: 1; flex-shrink: 0; }
+.o-card:nth-child(2) .o-list li::before { color: var(--green); }
+.o-card:nth-child(3) .o-list li::before { color: var(--purple); }
+.o-card:nth-child(4) .o-list li::before { color: var(--amber); }
+
+/* ── IMPACT ── */
+#impact { background: var(--bg); }
+.impact-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 2.5rem; }
+.icard { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.8rem 1.5rem; text-align: center; transition: border-color .3s, transform .3s; }
+.icard:hover { border-color: var(--border2); transform: translateY(-3px); }
+.icard-icon { font-size: 1.4rem; margin-bottom: .9rem; }
+.icard-val { font-family: 'JetBrains Mono', monospace; font-size: 2rem; font-weight: 700; color: var(--accent); display: block; line-height: 1; margin-bottom: .4rem; }
+.icard-label { font-size: .78rem; font-weight: 600; color: var(--text); margin-bottom: .35rem; }
+.icard-desc { font-size: .73rem; color: var(--muted); line-height: 1.55; }
+.terminal { background: #080c12; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; max-width: 780px; margin: 0 auto; }
+.t-bar { background: var(--card); border-bottom: 1px solid var(--border); padding: .65rem 1rem; display: flex; align-items: center; gap: .4rem; }
+.tdot { width: 9px; height: 9px; border-radius: 50%; }
+.tdot.r{background:#ef4444}.tdot.y{background:#f59e0b}.tdot.g{background:#22c55e}
+.t-title { font-family: 'JetBrains Mono', monospace; font-size: .6rem; color: var(--muted); margin-left: .5rem; }
+.t-body { padding: 1.3rem 1.4rem; }
+.tl { font-family: 'JetBrains Mono', monospace; font-size: .75rem; line-height: 1.9; }
+.tl .p { color: var(--green); }
+.tl .c { color: var(--text); }
+.tl .v { color: var(--accent); }
+.tl .s { color: var(--green); }
+.tl .d { color: var(--muted); }
+
+/* ── AUTHOR ── */
+#author { background: var(--bg2); }
+.author-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.author-name { font-size: clamp(1.8rem, 3.5vw, 3rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; margin-bottom: .4rem; }
+.author-role { font-family: 'JetBrains Mono', monospace; font-size: .78rem; color: var(--accent); margin-bottom: 2rem; font-weight: 500; }
+.author-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 2rem; }
+.am-cell { background: var(--card); padding: 1.2rem 1.4rem; transition: background .2s; }
+.am-cell:hover { background: var(--card2); }
+.am-label { font-size: .65rem; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .35rem; }
+.am-value { font-size: .92rem; font-weight: 600; color: var(--text); }
+.am-sub { font-size: .73rem; color: var(--muted); margin-top: .15rem; }
+.tech-label { font-size: .7rem; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .7rem; }
+.tech-chips { display: flex; gap: .45rem; flex-wrap: wrap; }
+.tech-chip { font-size: .72rem; font-weight: 500; padding: .28rem .7rem; border: 1px solid var(--border); border-radius: 4px; color: var(--sub); background: var(--card); transition: color .2s, border-color .2s; }
+.tech-chip:hover { color: var(--accent); border-color: var(--border2); }
+.author-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 2.5rem; }
+.author-card::before { content: ''; display: block; width: 36px; height: 3px; background: var(--accent); border-radius: 2px; margin-bottom: 1.8rem; }
+.big-year { font-family: 'JetBrains Mono', monospace; font-size: 3.5rem; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: .3rem; }
+.big-year-label { font-size: .7rem; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 2rem; }
+.a-timeline { display: flex; flex-direction: column; gap: 0; }
+.at-item { display: flex; gap: .9rem; padding: .85rem 0; border-bottom: 1px solid var(--border); }
+.at-item:last-child { border-bottom: none; }
+.at-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: .45rem; }
+.at-item:nth-child(2) .at-dot { background: var(--green); }
+.at-item:nth-child(3) .at-dot { background: var(--purple); }
+.at-item:nth-child(4) .at-dot { background: var(--amber); }
+.at-text { font-size: .8rem; color: var(--sub); line-height: 1.6; }
+.at-text strong { color: var(--text); display: block; font-weight: 600; font-size: .82rem; margin-bottom: .1rem; }
+
+/* ── FOOTER ── */
+footer { border-top: 1px solid var(--border); padding: 1.8rem 3rem; display: flex; align-items: center; justify-content: space-between; background: var(--bg); }
+.f-logo { font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--muted); }
+.f-copy { font-size: .75rem; color: var(--muted); }
+.f-links { display: flex; gap: 1.5rem; list-style: none; }
+.f-links a { font-size: .75rem; color: var(--muted); text-decoration: none; transition: color .2s; }
+.f-links a:hover { color: var(--text); }
+
+/* ── INLINE USED-HERE BADGES ── */
+.used-here { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; margin-top: .7rem; }
+.used-here-label { font-size: .6rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-right: .1rem; white-space: nowrap; }
+.used-chip { font-size: .65rem; font-weight: 600; padding: .18rem .55rem; border-radius: 3px; background: rgba(79,158,255,.08); color: var(--accent); border: 1px solid rgba(79,158,255,.25); font-family: 'JetBrains Mono', monospace; letter-spacing: .03em; transition: background .2s, border-color .2s; }
+.used-chip:hover { background: rgba(79,158,255,.16); border-color: rgba(79,158,255,.5); }
+.used-chip.g { color: var(--green); background: rgba(52,211,153,.07); border-color: rgba(52,211,153,.25); }
+.used-chip.p { color: var(--purple); background: rgba(167,139,250,.07); border-color: rgba(167,139,250,.25); }
+.used-chip.a { color: var(--amber); background: rgba(251,191,36,.07); border-color: rgba(251,191,36,.25); }
+
+/* ── SCROLL REVEAL ── */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.d1 { transition-delay: .1s; } .d2 { transition-delay: .18s; } .d3 { transition-delay: .26s; } .d4 { transition-delay: .34s; }
+
+@keyframes up { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">PMC · SAP Automation</div>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#uipath">UiPath Flow</a></li>
+    <li><a href="#tcodes">T-Codes</a></li>
+    <li><a href="#outlook">Outlook</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#author">Author</a></li>
+  </ul>
+  <a href="#author" class="nav-pill">About</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow">Portfolio · 2026 · Automation Engineering</div>
+  <h1 class="hero-title">Automation for<br><span class="hl">Critical List &amp;<br>Incoming Inspection</span></h1>
+  <p class="hero-sub">An end-to-end <strong>UiPath</strong> automation pipeline that extracts SAP data, classifies material status, and dispatches group emails — fully automated, zero manual steps.</p>
+  <div class="hero-btns">
+    <a href="#uipath" class="btn-blue">Explore Workflow</a>
+    <a href="#author" class="btn-outline">About the Author</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><span class="hstat-val">~80%</span><span class="hstat-label">Time Saved</span></div>
+    <div class="hstat"><span class="hstat-val">~0</span><span class="hstat-label">Error Rate</span></div>
+    <div class="hstat"><span class="hstat-val">100%</span><span class="hstat-label">Automated</span></div>
+    <div class="hstat"><span class="hstat-val">4</span><span class="hstat-label">T-Codes</span></div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="section-wrap">
+    <div class="s-eyebrow">01 — Project Purpose</div>
+    <h2 class="s-title reveal">Problem &amp; <span>Solution</span></h2>
+    <div class="two-col">
+      <div class="card reveal d1">
+        <div class="card-badge prob">⚠ The Problem</div>
+        <h3>Manual Process Bottlenecks</h3>
+        <p>Validating the critical list required downloading data and cross-referencing multiple SAP transaction codes manually — time-intensive and error-prone.</p>
+        <ul class="blist">
+          <li>Repetitive manual SAP data downloads</li>
+          <li>Cross-checking across 4+ transaction codes</li>
+          <li>High risk of human classification errors</li>
+          <li>Time-consuming manual email dispatch</li>
+          <li>No audit trail or consistency guarantee</li>
+        </ul>
+      </div>
+      <div class="card reveal d2">
+        <div class="card-badge sol">✦ The Solution</div>
+        <h3>End-to-End UiPath Automation</h3>
+        <p>A UiPath robot extracts SAP data, classifies materials via an Excel template, and dispatches group email with attachment — completely automated.</p>
+        <ul class="blist">
+          <li>Zero manual SAP interaction required</li>
+          <li>Credentials secured via UiPath Orchestrator</li>
+          <li>Instant SKIP / Manual Release classification</li>
+          <li>Automated stakeholder email notifications</li>
+          <li>Consistent, reproducible results every run</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UIPATH FLOW -->
+<section id="uipath">
+  <div class="section-wrap">
+    <div class="s-eyebrow">02 — UiPath Process Architecture</div>
+    <h2 class="s-title reveal">UiPath <span>Flowchart</span></h2>
+    <div class="flow-wrap">
+
+      <!-- Clean SVG flowchart -->
+      <div class="flow-diagram reveal">
+        <svg viewBox="0 0 280 740" xmlns="http://www.w3.org/2000/svg" class="flow-svg">
+          <defs>
+            <marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+              <path d="M1,1.5 L7,4 L1,6.5 Z" fill="#4f9eff" opacity=".7"/>
+            </marker>
+          </defs>
+
+          <!-- Connector lines - all connected -->
+          <!-- START (cy=28,ry=22) bottom=50 → UiPath (cy=108,ry=22) top=86 -->
+          <line x1="140" y1="50" x2="140" y2="86" stroke="#4f9eff" stroke-width="1.5" opacity=".6" marker-end="url(#arr)"/>
+          <!-- UiPath (cy=108,ry=22) bottom=130 → Box1 top=164 -->
+          <line x1="140" y1="130" x2="140" y2="163" stroke="#4f9eff" stroke-width="1.5" opacity=".6" marker-end="url(#arr)"/>
+          <!-- Box1 bottom=208 → Box2 top=248 -->
+          <line x1="140" y1="209" x2="140" y2="247" stroke="#4f9eff" stroke-width="1.5" opacity=".6" marker-end="url(#arr)"/>
+          <!-- Box2 bottom=292 → Box3 top=332 -->
+          <line x1="140" y1="293" x2="140" y2="331" stroke="#4f9eff" stroke-width="1.5" opacity=".6" marker-end="url(#arr)"/>
+          <!-- Box3 bottom=376 → Box4 top=384 -->
+          <line x1="140" y1="377" x2="140" y2="383" stroke="#4f9eff" stroke-width="1.5" opacity=".6" marker-end="url(#arr)"/>
+          <!-- Box4 bottom=422 → Diamond top≈462 -->
+          <line x1="140" y1="423" x2="140" y2="460" stroke="#4f9eff" stroke-width="1.5" opacity=".6" marker-end="url(#arr)"/>
+          <!-- Diamond bottom≈554 → Box5 top=546 -->
+          <line x1="140" y1="555" x2="140" y2="545" stroke="#4f9eff" stroke-width="1.5" opacity=".6" marker-end="url(#arr)"/>
+          <!-- Box5 bottom=590 → STOP top=634 -->
+          <line x1="140" y1="591" x2="140" y2="633" stroke="#4f9eff" stroke-width="1.5" opacity=".6" marker-end="url(#arr)"/>
+
+          <!-- START -->
+          <ellipse cx="140" cy="28" rx="54" ry="22" fill="#0f1a2e" stroke="#34d399" stroke-width="1.5"/>
+          <text x="140" y="33" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" letter-spacing="1.5">START</text>
+
+          <!-- UiPath -->
+          <ellipse cx="140" cy="108" rx="54" ry="22" fill="#0f1a2e" stroke="#4f9eff" stroke-width="1.5"/>
+          <text x="140" y="113" text-anchor="middle" fill="#4f9eff" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">UiPath</text>
+
+          <!-- Box 1 -->
+          <rect x="18" y="164" width="244" height="44" rx="4" fill="#0f1a2e" stroke="#4f9eff" stroke-width="1.2" opacity=".9"/>
+          <text x="140" y="182" text-anchor="middle" fill="#c8d8e8" font-family="Inter,sans-serif" font-size="10.5">Create folder &amp; place Excel</text>
+          <text x="140" y="198" text-anchor="middle" fill="#c8d8e8" font-family="Inter,sans-serif" font-size="10.5">template in correct folder</text>
+
+          <!-- Box 2 -->
+          <rect x="58" y="248" width="164" height="44" rx="4" fill="#0f1a2e" stroke="#4f9eff" stroke-width="1.2" opacity=".9"/>
+          <text x="140" y="274" text-anchor="middle" fill="#c8d8e8" font-family="Inter,sans-serif" font-size="11">Dummy Activities</text>
+
+          <!-- Box 3 -->
+          <rect x="22" y="332" width="236" height="44" rx="4" fill="#0f1a2e" stroke="#4f9eff" stroke-width="1.2" opacity=".9"/>
+          <text x="140" y="358" text-anchor="middle" fill="#c8d8e8" font-family="Inter,sans-serif" font-size="10.5">Get Credential from Orchestrator</text>
+
+          <!-- Box 4 -->
+          <rect x="10" y="384" width="260" height="38" rx="4" fill="#0f1a2e" stroke="#60a5fa" stroke-width="1.5" opacity=".9"/>
+          <text x="140" y="400" text-anchor="middle" fill="#c8d8e8" font-family="Inter,sans-serif" font-size="10">Extract data from SAP: QIR, QDL3,</text>
+          <text x="140" y="415" text-anchor="middle" fill="#93c5fd" font-family="JetBrains Mono,monospace" font-size="9.5">Critical List · Incoming Inspection</text>
+
+          <!-- Diamond -->
+          <polygon points="140,462 268,508 140,554 12,508" fill="#0f1a2e" stroke="#a78bfa" stroke-width="1.5"/>
+          <text x="140" y="500" text-anchor="middle" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="10.5">Data → template file to</text>
+          <text x="140" y="517" text-anchor="middle" fill="#c4b5fd" font-family="JetBrains Mono,monospace" font-size="9.5">identify material status</text>
+
+          <!-- Box 5 -->
+          <rect x="24" y="546" width="232" height="44" rx="4" fill="#0f1a2e" stroke="#4f9eff" stroke-width="1.2" opacity=".9"/>
+          <text x="140" y="562" text-anchor="middle" fill="#c8d8e8" font-family="Inter,sans-serif" font-size="10.5">Send mail to respective group</text>
+          <text x="140" y="579" text-anchor="middle" fill="#93c5fd" font-family="JetBrains Mono,monospace" font-size="9.5">with attachment</text>
+
+          <!-- STOP -->
+          <ellipse cx="140" cy="656" rx="54" ry="22" fill="#0f1a2e" stroke="#f87171" stroke-width="1.5"/>
+          <text x="140" y="661" text-anchor="middle" fill="#f87171" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" letter-spacing="1.5">STOP</text>
+        </svg>
+      </div>
+
+      <!-- Step descriptions -->
+      <div class="flow-steps">
+        <div class="fstep reveal d1">
+          <div class="fstep-num">01</div>
+          <div>
+            <div class="fstep-title">Initialise UiPath Robot</div>
+            <div class="fstep-desc">The robot starts, verifies the folder structure, and stages the Excel template in the correct directory before any SAP interaction begins.</div>
+            <div class="used-here"><span class="used-here-label">Software used here →</span><span class="used-chip">UiPath Studio</span><span class="used-chip g">Excel VBA</span></div>
+          </div>
+        </div>
+        <div class="fstep reveal d2">
+          <div class="fstep-num">02</div>
+          <div>
+            <div class="fstep-title">Dummy Activities</div>
+            <div class="fstep-desc">Warmup activities verify runtime conditions and prepare the automation environment for the credential and SAP steps that follow.</div>
+            <div class="used-here"><span class="used-here-label">Software used here →</span><span class="used-chip">UiPath Studio</span></div>
+          </div>
+        </div>
+        <div class="fstep reveal d3">
+          <div class="fstep-num">03</div>
+          <div>
+            <div class="fstep-title">Get Credentials from Orchestrator</div>
+            <div class="fstep-desc">SAP login credentials are securely fetched from UiPath Orchestrator's vault — no hardcoded passwords, fully auditable.</div>
+            <div class="used-here"><span class="used-here-label">Software used here →</span><span class="used-chip">UiPath Studio</span><span class="used-chip p">Orchestrator</span></div>
+          </div>
+        </div>
+        <div class="fstep reveal d4">
+          <div class="fstep-num">04</div>
+          <div>
+            <div class="fstep-title">Extract SAP Data</div>
+            <div class="fstep-desc">The robot logs into SAP and runs all four transactions: QIR via SE16D, Critical List via GIB_CRIT, Quality Level via QDL3, and Incoming Inspection via QA32.</div>
+            <div class="used-here"><span class="used-here-label">Software used here →</span><span class="used-chip">UiPath Studio</span><span class="used-chip g">SAP GUI</span></div>
+          </div>
+        </div>
+        <div class="fstep reveal d1">
+          <div class="fstep-num">05</div>
+          <div>
+            <div class="fstep-title">Template Classification</div>
+            <div class="fstep-desc">Data flows into the Excel template. Each material is classified as SKIP or Manual Release with reason codes and SQM contact assigned automatically.</div>
+            <div class="used-here"><span class="used-here-label">Software used here →</span><span class="used-chip">UiPath Studio</span><span class="used-chip g">Excel VBA</span></div>
+          </div>
+        </div>
+        <div class="fstep reveal d2">
+          <div class="fstep-num">06</div>
+          <div>
+            <div class="fstep-title">Send Group Email &amp; Stop</div>
+            <div class="fstep-desc">The finalised report is emailed to the SQM group with the Excel file attached. The robot stops cleanly — zero manual action at any point.</div>
+            <div class="used-here"><span class="used-here-label">Software used here →</span><span class="used-chip">UiPath Studio</span><span class="used-chip p">Outlook</span><span class="used-chip g">Excel VBA</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TCODES -->
+<section id="tcodes">
+  <div class="section-wrap">
+    <div class="s-eyebrow">03 — Technical Reference</div>
+    <h2 class="s-title reveal">SAP Transaction <span>Codes</span></h2>
+    <div class="used-here reveal" style="margin-bottom:1.5rem"><span class="used-here-label">Software used here →</span><span class="used-chip">UiPath Studio</span><span class="used-chip g">SAP GUI</span></div>
+    <div class="tcode-table reveal">
+      <div class="tcode-head">
+        <div>Transaction Code</div><div>Description</div><div>Purpose in Automation</div>
+      </div>
+      <div class="tcode-row">
+        <div class="tcode-code">/CASWW/SE16D<span class="tcode-sub">General Table Display</span></div>
+        <div>Quality Inspection Records (QIR)</div>
+        <div>Retrieve QIR data from master table for date validation</div>
+      </div>
+      <div class="tcode-row">
+        <div class="tcode-code">/CASWW/GIB_CRIT<span class="tcode-sub">Critical List</span></div>
+        <div>Full critical material listing</div>
+        <div>Extract complete critical list for SKIP / Inspection classification</div>
+      </div>
+      <div class="tcode-row">
+        <div class="tcode-code">QDL3<span class="tcode-sub">Quality Level</span></div>
+        <div>Material quality level data</div>
+        <div>Determine current quality level per material for release decisions</div>
+      </div>
+      <div class="tcode-row">
+        <div class="tcode-code">QA32<span class="tcode-sub">Incoming Inspection</span></div>
+        <div>Incoming inspection management</div>
+        <div>Access and process incoming inspection entries and status codes</div>
+      </div>
+    </div>
+    <div class="chips-row reveal">
+      <span class="chip">INSP</span><span class="chip">RREC</span><span class="chip">SPRQ</span>
+      <span class="chip">PRSI</span><span class="chip">QLCH</span><span class="chip">REL</span>
+      <span class="chip">CALC</span><span class="chip">CRTD</span><span class="chip">CHCR</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXCEL -->
+<section id="excel">
+  <div class="section-wrap">
+    <div class="s-eyebrow">04 — Template Logic</div>
+    <h2 class="s-title reveal">Excel Template <span>Architecture</span></h2>
+    <div class="used-here reveal" style="margin-bottom:1.5rem"><span class="used-here-label">Software used here →</span><span class="used-chip g">Excel VBA</span><span class="used-chip">UiPath Studio</span></div>
+    <div class="excel-grid">
+      <div class="excel-card reveal d1">
+        <div class="excel-head">
+          <div class="excel-head-icon">⊞</div>
+          <div class="excel-head-title">Critical List Columns</div>
+        </div>
+        <div class="excel-body">
+          <div class="eitem">
+            <div class="edot"></div>
+            <div>
+              <div class="eitem-title">SQM Analysis</div>
+              <div class="eitem-desc">Classifies material as SKIP or Manual Release based on automated logic applied to the extracted SAP data.</div>
+            </div>
+          </div>
+          <div class="eitem">
+            <div class="edot" style="background:var(--purple)"></div>
+            <div>
+              <div class="eitem-title" style="color:var(--purple)">Reason</div>
+              <div class="eitem-desc">Categorises why manual release is needed: QIR date expired, Inspection needed, or Prototype / Sample.</div>
+            </div>
+          </div>
+          <div class="eitem">
+            <div class="edot" style="background:var(--amber)"></div>
+            <div>
+              <div class="eitem-title" style="color:var(--amber)">Contact</div>
+              <div class="eitem-desc">Assigns the responsible SQM Technician for each material requiring manual intervention.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="excel-card reveal d2">
+        <div class="excel-head">
+          <div class="excel-head-icon" style="background:rgba(52,211,153,.1)">⌨</div>
+          <div class="excel-head-title">Incoming Inspection Logic</div>
+        </div>
+        <div class="excel-body">
+          <div class="clabel">Materials Needing Inspection</div>
+          <div class="cblock">REL &nbsp; CALC &nbsp; SPRQ &nbsp; PRSI &nbsp; QLCH</div>
+          <div class="cblock">CRTD &nbsp; CHCR &nbsp; SPRQ</div>
+          <div class="cblock">REL &nbsp; CALC &nbsp; SPRQ &nbsp; PRSI</div>
+          <div class="clabel g">Materials Currently Under Inspection</div>
+          <div class="cblock g">INSP &nbsp; RREC &nbsp; SPRQ &nbsp; PRSI &nbsp; QLCH</div>
+          <div class="cblock g">INSP &nbsp; RREC &nbsp; SPRQ &nbsp; PRSI</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTLOOK -->
+<section id="outlook">
+  <div class="section-wrap">
+    <div class="s-eyebrow">05 — Outlook Automation</div>
+    <h2 class="s-title reveal">Automated Email <span>Dispatch</span></h2>
+
+    <div class="outlook-intro">
+      <div class="reveal">
+        <p class="o-lead">Once classification is complete, <strong>UiPath triggers Outlook automatically</strong> — composing a structured group email, embedding the full material data as a table, attaching the Excel report, and dispatching to the SQM team. <strong>100% data, zero manual steps.</strong></p>
+        <div class="o-badges">
+          <span class="o-chip">Group Mail</span>
+          <span class="o-chip">Table Formation</span>
+          <span class="o-chip">Auto Dispatch</span>
+          <span class="o-chip">100% Data</span>
+          <span class="o-chip">Attachment</span>
+          <span class="o-chip">UiPath Outlook Activity</span>
+        </div>
+        <div class="used-here" style="margin-top:1rem"><span class="used-here-label">Software used here →</span><span class="used-chip">UiPath Studio</span><span class="used-chip p">Outlook</span><span class="used-chip g">Excel VBA</span></div>
+      </div>
+      <div class="o-stats reveal d2">
+        <div><span class="ostat-val">12</span><span class="ostat-label">Recipients</span></div>
+        <div><span class="ostat-val b">347</span><span class="ostat-label">Materials</span></div>
+        <div><span class="ostat-val g">100%</span><span class="ostat-label">Data Accuracy</span></div>
+        <div><span class="ostat-val p">&lt;1s</span><span class="ostat-label">Send Time</span></div>
+      </div>
+    </div>
+
+    <!-- 4 Steps -->
+    <div class="o-steps">
+      <div class="o-card reveal d1">
+        <div class="o-card-num">01</div>
+        <span class="o-card-icon">👥</span>
+        <div class="o-card-title">Group Mail Configuration</div>
+        <div class="o-card-desc">UiPath reads the SQM distribution list from config. Recipients resolved dynamically — no hardcoded addresses.</div>
+        <ul class="o-list">
+          <li>Distribution list from config</li>
+          <li>Dynamic TO / CC resolution</li>
+          <li>SQM team auto-targeted</li>
+          <li>No manual recipient entry</li>
+        </ul>
+      </div>
+      <div class="o-card reveal d2">
+        <div class="o-card-num">02</div>
+        <span class="o-card-icon">📊</span>
+        <div class="o-card-title">Table Formation</div>
+        <div class="o-card-desc">100% of classified material data formatted into an HTML table inside the email body — all fields included.</div>
+        <ul class="o-list">
+          <li>HTML table auto-generated</li>
+          <li>SKIP / Manual Release rows</li>
+          <li>Reason codes per material</li>
+          <li>SQM Technician contact</li>
+        </ul>
+      </div>
+      <div class="o-card reveal d3">
+        <div class="o-card-num">03</div>
+        <span class="o-card-icon">⚙️</span>
+        <div class="o-card-title">Automation Mail Trigger</div>
+        <div class="o-card-desc">UiPath's Send Outlook Mail Message activity fires the email — subject, body, and timestamp set programmatically.</div>
+        <ul class="o-list">
+          <li>UiPath Outlook Mail activity</li>
+          <li>Auto subject + timestamp</li>
+          <li>HTML body format</li>
+          <li>Triggered post-classification</li>
+        </ul>
+      </div>
+      <div class="o-card reveal d4">
+        <div class="o-card-num">04</div>
+        <span class="o-card-icon">📎</span>
+        <div class="o-card-title">100% Data + Attachment</div>
+        <div class="o-card-desc">The complete Excel results file is attached — all rows, all columns. No truncation, verified before send.</div>
+        <ul class="o-list">
+          <li>Excel file auto-attached</li>
+          <li>All material rows included</li>
+          <li>No data truncation</li>
+          <li>Verified before send</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="section-wrap">
+    <div class="s-eyebrow">06 — Results</div>
+    <h2 class="s-title reveal">Key Outcomes &amp; <span>Impact</span></h2>
+    <div class="impact-grid">
+      <div class="icard reveal d1"><div class="icard-icon">⚡</div><span class="icard-val">~80%</span><div class="icard-label">Time Saved</div><div class="icard-desc">Reduction in manual SAP processing time per cycle</div></div>
+      <div class="icard reveal d2"><div class="icard-icon">◎</div><span class="icard-val">~0</span><div class="icard-label">Error Rate</div><div class="icard-desc">Near-zero human classification errors per run</div></div>
+      <div class="icard reveal d3"><div class="icard-icon">⟳</div><span class="icard-val">100%</span><div class="icard-label">Automated</div><div class="icard-desc">Extraction through email dispatch, no human steps</div></div>
+      <div class="icard reveal d4"><div class="icard-icon">◈</div><span class="icard-val">High</span><div class="icard-label">Accuracy</div><div class="icard-desc">Consistent SKIP / Inspection classification</div></div>
+    </div>
+    <div class="terminal reveal">
+      <div class="t-bar">
+        <div class="tdot r"></div><div class="tdot y"></div><div class="tdot g"></div>
+        <span class="t-title">uipath_robot.log — SAP Critical List Pipeline</span>
+      </div>
+      <div class="t-body">
+        <div class="tl"><span class="p">›</span> <span class="c">UiPath Robot started · fetching credentials from Orchestrator</span></div>
+        <div class="tl"><span class="d">&nbsp; ✓ Credentials retrieved &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="v">[OK]</span></div>
+        <div class="tl"><span class="p">›</span> <span class="c">Logging into SAP · running /CASWW/GIB_CRIT, QDL3, QA32</span></div>
+        <div class="tl"><span class="d">&nbsp; ✓ Extracted </span><span class="v">347</span><span class="d"> materials from Critical List</span></div>
+        <div class="tl"><span class="d">&nbsp; ✓ QDL3 quality levels retrieved &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="v">[OK]</span></div>
+        <div class="tl"><span class="p">›</span> <span class="c">Running Excel template classification logic</span></div>
+        <div class="tl"><span class="d">&nbsp; ✓ SQM Analysis: </span><span class="v">218 SKIP</span><span class="d"> / </span><span class="v">129 Manual Release</span></div>
+        <div class="tl"><span class="d">&nbsp; ✓ Reason codes + contacts assigned &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="v">[OK]</span></div>
+        <div class="tl"><span class="p">›</span> <span class="c">Sending Outlook group email with attachment</span></div>
+        <div class="tl"><span class="s">&nbsp; ✓ Email dispatched to 12 recipients &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="s">[SUCCESS]</span></div>
+        <div class="tl"><span class="d">&nbsp; ─────────────────────────────────────────────────────</span></div>
+        <div class="tl"><span class="d">&nbsp; Total runtime: </span><span class="v">2m 14s</span><span class="d"> &nbsp;(Manual equivalent: ~</span><span class="v">3.5 hours</span><span class="d">)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHOR -->
+<section id="author">
+  <div class="section-wrap">
+    <div class="s-eyebrow">07 — About the Author</div>
+    <div class="author-layout">
+      <div>
+        <div class="author-name reveal">Prasanth Manokaran Chitra</div>
+        <div class="author-role reveal d1">Automation Engineer · SAP QM</div>
+        <div class="author-meta reveal d2">
+          <div class="am-cell">
+            <div class="am-label">Domain</div>
+            <div class="am-value">Automation Engineering</div>
+            <div class="am-sub">SAP Quality Management</div>
+          </div>
+          <div class="am-cell">
+            <div class="am-label">Project Year</div>
+            <div class="am-value">2026</div>
+            <div class="am-sub">Completed &amp; Deployed</div>
+          </div>
+          <div class="am-cell">
+            <div class="am-label">Platform</div>
+            <div class="am-value">UiPath Studio</div>
+            <div class="am-sub">+ SAP GUI Automation</div>
+          </div>
+          <div class="am-cell">
+            <div class="am-label">Status</div>
+            <div class="am-value" style="color:var(--green)">● Live</div>
+            <div class="am-sub">Production Deployed</div>
+          </div>
+        </div>
+        <div class="reveal d3">
+        </div>
+      </div>
+      <div class="author-card reveal d2">
+        <div class="big-year">2026</div>
+        <div class="big-year-label">Project Year</div>
+        <div class="a-timeline">
+          <div class="at-item">
+            <div class="at-dot"></div>
+            <div class="at-text"><strong>Project Scope</strong>End-to-end UiPath automation replacing a fully manual SAP quality inspection workflow</div>
+          </div>
+          <div class="at-item">
+            <div class="at-dot"></div>
+            <div class="at-text"><strong>Core Achievement</strong>Reduced ~3.5 hours of manual work per cycle to under 3 minutes with zero human errors</div>
+          </div>
+          <div class="at-item">
+            <div class="at-dot"></div>
+            <div class="at-text"><strong>Technical Depth</strong>Multi-transaction SAP extraction, Excel classification, secure Orchestrator credential management, and Outlook automation</div>
+          </div>
+          <div class="at-item">
+            <div class="at-dot"></div>
+            <div class="at-text"><strong>Deployment</strong>Live in production — runs on schedule, auto-dispatches email to SQM group stakeholders</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">PMC · SAP Automation Portfolio</div>
+  <div class="f-copy">© 2026 Prasanth Manokaran Chitra</div>
+  <ul class="f-links">
+    <li><a href="#hero">Top</a></li>
+    <li><a href="#uipath">Workflow</a></li>
+    <li><a href="#author">Author</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav active highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 180) cur = s.id; });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  }, { passive: true });
+</script>
+</body>
+</html>
